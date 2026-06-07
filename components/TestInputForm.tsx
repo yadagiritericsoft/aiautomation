@@ -44,8 +44,8 @@ export default function TestInputForm({ onParsed }: Props) {
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-6">
-      <h2 className="text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-6 transition-colors duration-200">
+      <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wide">
         Paste Test Cases
       </h2>
       <textarea
@@ -53,9 +53,9 @@ export default function TestInputForm({ onParsed }: Props) {
         onChange={(e) => setText(e.target.value)}
         placeholder={PLACEHOLDER}
         rows={8}
-        className="w-full text-sm font-mono border border-gray-200 rounded-md p-3 resize-y focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 bg-gray-50"
+        className="w-full text-sm font-mono border border-gray-200 dark:border-gray-700 rounded-md p-3 resize-y focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-600 transition-colors duration-200"
       />
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
       <div className="mt-3 flex items-center gap-3">
         <button
           onClick={handleSubmit}
@@ -64,10 +64,10 @@ export default function TestInputForm({ onParsed }: Props) {
         >
           {loading ? 'Parsing…' : 'Parse & Save'}
         </button>
-        <p className="text-xs text-gray-400">
-          Use <code className="bg-gray-100 px-1 rounded">Test:</code>,{' '}
-          <code className="bg-gray-100 px-1 rounded">Steps:</code>,{' '}
-          <code className="bg-gray-100 px-1 rounded">Expected Result:</code> keywords
+        <p className="text-xs text-gray-400 dark:text-gray-500">
+          Use <code className="bg-gray-100 dark:bg-gray-800 dark:text-gray-300 px-1 rounded">Test:</code>,{' '}
+          <code className="bg-gray-100 dark:bg-gray-800 dark:text-gray-300 px-1 rounded">Steps:</code>,{' '}
+          <code className="bg-gray-100 dark:bg-gray-800 dark:text-gray-300 px-1 rounded">Expected Result:</code> keywords
         </p>
       </div>
     </div>
